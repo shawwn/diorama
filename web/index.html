@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>diorama</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #111; overflow: hidden; }
+      #hud {
+        position: fixed; top: 10px; left: 12px;
+        font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+        color: #999; pointer-events: none;
+        text-shadow: 0 1px 2px #000;
+        user-select: none;
+      }
+      #hud .ok  { color: #6f6; }
+      #hud .bad { color: #f66; }
+    </style>
+  </head>
+  <body>
+    <div id="hud">
+      <span id="status" class="bad">connecting&hellip;</span>
+      &nbsp;&middot;&nbsp;
+      <span id="count">0 objects</span>
+    </div>
+    <script type="importmap">
+      {
+        "imports": {
+          "three":         "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="./diorama.js"></script>
+  </body>
+</html>
