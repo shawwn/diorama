@@ -7,6 +7,10 @@
 
 (defvar *server* nil)
 
+(defclass diorama-acceptor (hunchensocket:websocket-acceptor
+                            hunchentoot:easy-acceptor)
+  ())
+
 (defclass scene-room (hunchensocket:websocket-resource)
   ()
   (:default-initargs :client-class 'scene-client))
@@ -43,10 +47,14 @@
   "Start the diorama server. Visit http://<host>:<port>/ in a browser."
   (when *server* (stop))
   (setf hunchentoot:*dispatch-table*
-        (list (hunchentoot:create-folder-dispatcher-and-handler "/" *web-root*)
-              'hunchentoot:default-dispatcher))
+        (list (hunchentoot:create-regex-dispatcher
+               "^/$"
+               (lambda ()
+                 (hunchentoot:handle-static-file
+                  (merge-pathnames "index.html" *web-root*))))
+              (hunchentoot:create-folder-dispatcher-and-handler "/" *web-root*)))
   (setf *server*
-        (make-instance 'hunchensocket:websocket-acceptor
+        (make-instance 'diorama-acceptor
                        :address host
                        :port port))
   (hunchentoot:start *server*)
