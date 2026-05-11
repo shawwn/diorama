@@ -111,7 +111,7 @@ function connect() {
   ws = new WebSocket(`${proto}://${location.host}/ws`);
   ws.addEventListener("open",  () => { setStatus("connected", true); backoff = 250; });
   ws.addEventListener("close", () => {
-    setStatus("disconnected — reconnecting…", false);
+    setStatus("disconnected; reconnecting…", false);
     setTimeout(connect, backoff);
     backoff = Math.min(backoff * 2, 5000);
   });
